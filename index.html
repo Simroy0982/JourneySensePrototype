@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JourneySense – Prototype</title>
+<link rel="stylesheet" href="style.css">
+
+<script src="script.js" defer></script>
+</head>
+<body>
+<div class="app">
+<header>JourneySense</header>
+<main>
+<section id="home">
+<h1>Welcome back</h1><p class="muted">Your day at a glance</p>
+<div class="card"><h2>Next commitment</h2><p>Lecture · Brunel University</p><strong id="homeTime">09:00</strong><button class="primary" data-go="edit">Change today's plan</button></div>
+<div class="card"><h2>Recommended journey</h2><p id="homeRoute">Route A · 28 min · £1.85</p><p id="departure">Suggested departure: 08:27</p><button id="homeView" class="primary">View journey</button></div>
+<div class="card"><h2>Weather and alerts</h2><p>Rain expected later today.</p><small>Illustrative forecast · no live updates</small></div>
+<div class="card"><h2>Reminders</h2><p>Bring student ID</p><p>Pick up library book</p></div>
+</section>
+<section id="routines" hidden>
+<h1>Routines</h1><div class="tabs"><button id="weeklyTab" aria-pressed="true">Weekly schedule</button><button id="savedTab" aria-pressed="false">Saved routines</button></div>
+<div id="weekly"><div class="card"><strong>Monday · Lecture</strong><p>09:00 · Brunel University</p><small id="override"></small><button class="primary" data-go="edit">Change today only</button></div><div class="card">Tuesday · Lecture<p>13:00</p></div><div class="card">Wednesday · Work<p>16:00</p></div></div>
+<div id="saved" hidden><div class="card">Home → University</div><div class="card">University → Home</div></div>
+</section>
+<section id="edit" hidden>
+<button class="back" data-go="routines">← Back</button><h1>Edit today's plan</h1><div class="card"><h2>Original commitment</h2><p>Monday · Lecture · 09:00</p></div><form id="editForm"><label>New time today<input id="newTime" type="time" value="11:00" required></label><p class="muted">Your weekly schedule will stay the same.</p><button class="primary" type="submit">Update today's plan</button></form>
+</section>
+<section id="plan" hidden>
+<div class="row"><h1>Plan a journey</h1><button class="compact" data-go="preferences">⚙ Preferences</button></div><form id="planForm"><label>From<input id="from" value="Home" required></label><label>To<input id="to" value="Brunel University" required></label><button class="primary" type="submit">Find routes</button></form>
+<div class="card"><h2>Saved journey</h2><p>Home → Brunel University</p><button id="savedJourney">Use this route</button></div>
+</section>
+<section id="preferences" hidden>
+<button class="back" id="prefsBack">← Back</button><h1>Travel preferences</h1><p class="muted">Choose what matters for this journey.</p>
+<form id="prefsForm"><div class="card"><label><input type="checkbox" name="priority" value="walk" checked> Less walking</label><label><input type="checkbox" name="priority" value="changes"> Fewer changes</label><label><input type="checkbox" name="priority" value="cost"> Lower cost</label><label><input type="checkbox" name="priority" value="reliable" checked> Reliable journey</label></div><label>Arrive how early?<select id="buffer"><option value="0">On time</option><option value="5" selected>5 minutes early</option><option value="10">10 minutes early</option></select></label><button class="primary" type="submit">Save preferences</button></form>
+</section>
+<section id="results" hidden>
+<div class="row"><button class="back" data-go="plan">← Back</button><button class="compact" data-go="preferences">⚙ Preferences</button></div><h1>Route results</h1><div class="card"><strong id="journeyLabel"></strong><p id="arrivalLabel"></p><small>Sample routes · not live transport data</small></div><div id="routeList"></div><p class="muted">Recommendations use your selected priorities.</p>
+</section>
+<section id="details" hidden>
+<button class="back" data-go="results">← All routes</button><h1 id="detailTitle">Route details</h1><div class="card" id="detailSummary"></div><div class="card"><h2>Why this route?</h2><p id="explanation"></p></div><h2>Step by step</h2><div class="steps" id="steps"></div><button class="primary" id="confirm">Start journey</button>
+</section>
+<section id="profile" hidden><h1>Profile</h1><div class="card"><h2>Saved destinations</h2><p>Home</p><p>Brunel University</p></div><div class="card"><h2>Default travel preferences</h2><small>Applied when planning a new journey.</small><label class="toggle-row">Less walking<input class="toggle" type="checkbox" role="switch" name="defaultPriority" value="walk"></label><label class="toggle-row">Fewer changes<input class="toggle" type="checkbox" role="switch" name="defaultPriority" value="changes"></label><label class="toggle-row">Lower cost<input class="toggle" type="checkbox" role="switch" name="defaultPriority" value="cost"></label><label class="toggle-row">Reliable journey<input class="toggle" type="checkbox" role="switch" name="defaultPriority" value="reliable"></label><label>Arrive how early?<select id="defaultBuffer"><option value="0">On time</option><option value="5" selected>5 minutes early</option><option value="10">10 minutes early</option></select></label><small id="profileStatus" role="status">Changes apply automatically.</small></div></section>
+<section id="guidance" hidden><div class="row"><h1>Journey guidance</h1><span class="tag">Demo</span></div><div class="card"><small>Destination</small><h2 id="guideDestination"></h2><p id="guideArrival"></p><div class="progress"><div id="guideProgress"></div></div><small id="guideCount"></small></div><div class="guide-map"><svg viewBox="0 0 340 125" aria-label="Illustrative route diagram"><g stroke="#ddd" stroke-width="10"><path d="M0 25H340M0 100H340M70 0V125M265 0V125M0 0L340 125"/></g><path d="M32 95H120V40H305" fill="none" stroke="#555" stroke-width="4" stroke-linecap="round" stroke-dasharray="6 4"/><circle id="guideMarker" cx="32" cy="95" r="8" fill="#333" stroke="white" stroke-width="3"/><circle cx="305" cy="40" r="7" fill="white" stroke="#333" stroke-width="3"/></svg><small>Illustrative route</small></div><div class="card" aria-live="polite"><small>Current instruction</small><h2 id="guideInstruction"></h2></div><h2>Journey steps</h2><div id="guideSteps"></div><div class="guide-actions"><button id="endJourney" class="secondary">End journey</button><button id="nextStep" class="primary">Next step →</button></div><p class="muted"><small>Use Next step to simulate travel. No GPS tracking.</small></p></section>
+<section id="arrived" hidden><h1>You've arrived</h1><div class="card"><h2>✓ Destination reached</h2><p id="arrivedDestination"></p><p>Journey complete.</p></div><button class="primary" data-go="home">Back to home</button></section>
+</main>
+<nav aria-label="Main navigation"><button data-go="home" aria-current="page">⌂ Home</button><button data-go="routines">▦ Routines</button><button data-go="plan">↔ Plan</button><button data-go="profile">○ Profile</button></nav>
+</div>
+</body></html>
